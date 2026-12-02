@@ -148,6 +148,8 @@ export class DishFormComponent implements OnInit {
   }
 
   async onSubmit(dishForm: NgForm): Promise<void> {
+    if (this.loading()) return
+
     this.error.set(null)
 
     if (dishForm.invalid) {

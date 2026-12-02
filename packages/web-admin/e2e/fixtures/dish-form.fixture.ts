@@ -83,7 +83,12 @@ export async function openDishForm(page: Page, url: string): Promise<void> {
   }, url)
 }
 
-export async function setupDishFormFixture(page: Page): Promise<{ dishes: Dish[] }> {
+interface DishFormFixtureOptions {
+  saveDelayMs?: number
+  saveError?: { status: number, message: string }
+}
+
+export async function setupDishFormFixture(page: Page, options: DishFormFixtureOptions = {}): Promise<{ dishes: Dish[] }> {
   const dishes: Dish[] = [structuredClone(existingDish)]
 
   await page.addInitScript(() => {
@@ -117,6 +122,16 @@ export async function setupDishFormFixture(page: Page): Promise<{ dishes: Dish[]
     if (resource === 'ingredients' && method === 'GET') {
       await fulfillJson(route, ingredients)
       return
+    }
+
+    if (resource === 'dishes' && (method === 'POST' || method === 'PUT')) {
+      if (options.saveDelayMs) {
+        await new Promise(resolve => setTimeout(resolve, options.saveDelayMs))
+      }
+      if (options.saveError) {
+        await fulfillJson(route, { message: options.saveError.message }, options.saveError.status)
+        return
+      }
     }
 
     if (resource === 'dishes' && !resourceId) {

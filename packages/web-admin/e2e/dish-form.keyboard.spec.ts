@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test'
 import {
+  DISH_ID,
+  DISH_LIST_URL,
+  EDIT_DISH_URL,
   NEW_DISH_URL,
+  RESTAURANT_ID,
   openDishForm,
   setupDishFormFixture
 } from './fixtures/dish-form.fixture'
@@ -153,5 +157,102 @@ test.describe('ingredientes accesibles por teclado', () => {
     await addButton.press('Enter')
     await expect(status).toHaveText('Tomate (kg) ya está añadido al plato.')
     await expect(page.getByRole('list', { name: 'Ingredientes añadidos' }).getByRole('listitem')).toHaveCount(1)
+  })
+})
+
+test.describe('crear, editar y errores del servidor por teclado', () => {
+  test('crear con Enter envía el DTO una sola vez y muestra el plato en el listado', async ({ page }) => {
+    await setupDishFormFixture(page, { saveDelayMs: 200 })
+    const postRequests: string[] = []
+    page.on('request', request => {
+      if (request.method() === 'POST') postRequests.push(request.url())
+    })
+    await openDishForm(page, NEW_DISH_URL)
+
+    const name = page.getByLabel('Nombre del plato')
+    const price = page.getByLabel('Precio (€)')
+    await name.pressSequentially('Ensalada de teclado')
+    await price.press('ControlOrMeta+A')
+    await price.pressSequentially('12.5')
+
+    const selector = page.getByLabel('Ingrediente a añadir')
+    await selector.focus()
+    await selector.press('ArrowDown')
+    await selector.press('ArrowDown')
+    await page.getByRole('button', { name: 'Añadir ingrediente' }).focus()
+    await page.getByRole('button', { name: 'Añadir ingrediente' }).press('Enter')
+    await expect(page.getByRole('list', { name: 'Ingredientes añadidos' })).toContainText('Queso (kg) — 1')
+
+    const requestPromise = page.waitForRequest(request =>
+      request.method() === 'POST'
+      && new URL(request.url()).pathname === `/api/v1/restaurants/${RESTAURANT_ID}/dishes`
+    )
+    await name.focus()
+    await name.press('Enter')
+    await name.press('Enter')
+    const request = await requestPromise
+
+    expect(request.postDataJSON()).toEqual({
+      name: 'Ensalada de teclado',
+      description: null,
+      price: 12.5,
+      category: 'principal',
+      available: true,
+      ingredients: [{ ingredientId: 'ingredient-2', quantity: 1 }]
+    })
+    await expect(page).toHaveURL(DISH_LIST_URL)
+    await expect(page.locator('.dish-name').filter({ hasText: 'Ensalada de teclado' })).toBeVisible()
+    expect(postRequests).toHaveLength(1)
+  })
+
+  test('editar con Enter envía el DTO y muestra el plato actualizado en el listado', async ({ page }) => {
+    await setupDishFormFixture(page)
+    await openDishForm(page, EDIT_DISH_URL)
+
+    const name = page.getByLabel('Nombre del plato')
+    const price = page.getByLabel('Precio (€)')
+    await expect(name).toHaveValue('Ensalada existente')
+    await name.press('ControlOrMeta+A')
+    await name.pressSequentially('Plato editado con teclado')
+    await price.press('ControlOrMeta+A')
+    await price.pressSequentially('11.25')
+
+    const requestPromise = page.waitForRequest(request =>
+      request.method() === 'PUT'
+      && new URL(request.url()).pathname === `/api/v1/restaurants/${RESTAURANT_ID}/dishes/${DISH_ID}`
+    )
+    await name.press('Enter')
+    const request = await requestPromise
+
+    expect(request.postDataJSON()).toEqual({
+      name: 'Plato editado con teclado',
+      description: 'Descripción existente',
+      price: 11.25,
+      category: 'entrante',
+      available: true,
+      ingredients: [{ ingredientId: 'ingredient-1', quantity: 2 }]
+    })
+    await expect(page).toHaveURL(DISH_LIST_URL)
+    await expect(page.locator('.dish-name').filter({ hasText: 'Plato editado con teclado' })).toBeVisible()
+  })
+
+  test('un error 400 del servidor se anuncia sin perder datos ni abandonar el formulario', async ({ page }) => {
+    await setupDishFormFixture(page, {
+      saveError: { status: 400, message: 'El precio no es válido.' }
+    })
+    await openDishForm(page, NEW_DISH_URL)
+
+    const name = page.getByLabel('Nombre del plato')
+    const price = page.getByLabel('Precio (€)')
+    await name.pressSequentially('Plato con error')
+    await price.press('ControlOrMeta+A')
+    await price.pressSequentially('15')
+    await name.press('Enter')
+
+    await expect(page.getByRole('alert')).toHaveText('El precio no es válido.')
+    await expect(page).toHaveURL(NEW_DISH_URL)
+    await expect(name).toHaveValue('Plato con error')
+    await expect(price).toHaveValue('15')
+    await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeEnabled()
   })
 })

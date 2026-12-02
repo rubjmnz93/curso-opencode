@@ -116,7 +116,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** Ampliar `dish-form.accessibility.spec.ts` con axe-core para estados nuevo, edición, errores e ingredientes; añadir comprobaciones de estilo de foco y dimensiones de todos los controles interactivos.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.accessibility.spec.ts --grep "WCAG|foco|objetivos"`
 
-- [ ] **T06 — Verificar creación, edición y errores del servidor por teclado** (5-10 min)
+- [x] **T06 — Verificar creación, edición y errores del servidor por teclado** (5-10 min)
   - **Código:** Completar en el componente el bloqueo de envíos duplicados durante `loading()` y la presentación accesible del error remoto, conservando los DTO y navegación existentes.
   - **Test:** En `dish-form.keyboard.spec.ts`, crear y actualizar mediante Enter, verificar método y cuerpo HTTP, navegación al listado y plato resultante. Simular un error 400 y comprobar su anuncio sin salir del formulario.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "crear|editar|servidor" && npm run build -w @resttek/web-admin`
@@ -128,12 +128,12 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
 
 ## Criterios de aceptación
 
-- [ ] Creación y edición pueden completarse solo con teclado, sin trampas y con Tab/Shift+Tab en orden lógico.
+- [x] Creación y edición pueden completarse solo con teclado, sin trampas y con Tab/Shift+Tab en orden lógico.
 - [x] Todos los controles tienen nombre y función accesibles, foco visible, foco no oculto y objetivo mínimo de 24×24 píxeles o una separación equivalente.
 - [x] Textos, placeholders, errores, bordes e iconos cumplen los contrastes WCAG AA aplicables: 4,5:1 para texto normal y 3:1 para componentes no textuales.
 - [x] Guardar vacío muestra errores identificables y asociados a sus campos, anuncia el problema, enfoca el primer campo inválido y no realiza la petición.
 - [x] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
-- [ ] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
+- [x] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
 - [x] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
 - [ ] Existe un vídeo `.webm` generado por Playwright, con pausas visibles, que muestra errores al guardar vacío, alta y eliminación de un ingrediente y creación final del plato.
 - [ ] Pasan `npm run test:e2e -w @resttek/web-admin`, `npm run build -w @resttek/web-admin` y `npm test`.
