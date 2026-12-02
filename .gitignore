@@ -5,3 +5,6 @@ data/
 *.db-wal
 *.db-shm
 .env
+packages/web-admin/test-results/
+packages/web-admin/playwright-report/
+packages/web-admin/blob-report/
