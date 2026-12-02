@@ -1,5 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core'
-import { FormsModule } from '@angular/forms'
+import { Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core'
+import { FormsModule, type NgForm } from '@angular/forms'
 import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { LucideAngularModule } from 'lucide-angular'
 import { firstValueFrom } from 'rxjs'
@@ -21,6 +21,9 @@ export class DishFormComponent implements OnInit {
   readonly ingredientStore = inject(IngredientStore)
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router)
+
+  @ViewChild('dishForm', { read: ElementRef })
+  private readonly formElement?: ElementRef<HTMLFormElement>
 
   isEditing = false
   dishId: string | null = null
@@ -116,8 +119,20 @@ export class DishFormComponent implements OnInit {
     return ingredient ? `${ingredient.name} (${ingredient.unit})` : ingredientId
   }
 
-  async onSubmit(): Promise<void> {
+  async onSubmit(dishForm: NgForm): Promise<void> {
     this.error.set(null)
+
+    if (dishForm.invalid) {
+      dishForm.form.markAllAsTouched()
+      this.error.set('Hay errores en el formulario. Revisa los campos marcados.')
+      setTimeout(() => {
+        this.formElement?.nativeElement
+          .querySelector<HTMLElement>('[name].ng-invalid')
+          ?.focus()
+      })
+      return
+    }
+
     this.loading.set(true)
     try {
       if (this.isEditing && this.dishId) {

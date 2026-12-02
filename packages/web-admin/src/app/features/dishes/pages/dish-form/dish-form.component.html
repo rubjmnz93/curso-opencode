@@ -9,19 +9,47 @@
   </div>
 
   @if (error()) {
-    <div class="alert-error">{{ error() }}</div>
+    <div class="alert-error" role="alert">{{ error() }}</div>
   }
 
-  <form novalidate (ngSubmit)="onSubmit()" aria-labelledby="page-title" class="card form-card">
+  <form #dishForm="ngForm" novalidate (ngSubmit)="onSubmit(dishForm)" aria-labelledby="page-title" class="card form-card">
     <div class="form-grid">
       <div class="form-group">
         <label for="name">Nombre del plato</label>
-        <input id="name" type="text" class="form-control" [(ngModel)]="form.name" name="name" placeholder="Ensalada César" />
+        <input
+          id="name"
+          type="text"
+          class="form-control"
+          [(ngModel)]="form.name"
+          name="name"
+          required
+          pattern=".*\S.*"
+          #nameControl="ngModel"
+          [attr.aria-invalid]="nameControl.touched && nameControl.invalid ? 'true' : null"
+          [attr.aria-describedby]="nameControl.touched && nameControl.invalid ? 'name-error' : null"
+          placeholder="Ensalada César" />
+        @if (nameControl.touched && nameControl.invalid) {
+          <p id="name-error" class="field-error">El nombre del plato es obligatorio.</p>
+        }
       </div>
 
       <div class="form-group">
         <label for="price">Precio (€)</label>
-        <input id="price" type="number" class="form-control" [(ngModel)]="form.price" name="price" />
+        <input
+          id="price"
+          type="number"
+          class="form-control"
+          [(ngModel)]="form.price"
+          name="price"
+          required
+          min="0.01"
+          step="0.01"
+          #priceControl="ngModel"
+          [attr.aria-invalid]="priceControl.touched && priceControl.invalid ? 'true' : null"
+          [attr.aria-describedby]="priceControl.touched && priceControl.invalid ? 'price-error' : null" />
+        @if (priceControl.touched && priceControl.invalid) {
+          <p id="price-error" class="field-error">El precio debe ser mayor que cero.</p>
+        }
       </div>
 
       <div class="form-group">

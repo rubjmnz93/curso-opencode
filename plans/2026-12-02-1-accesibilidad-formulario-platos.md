@@ -101,7 +101,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** Ampliar `dish-form.accessibility.spec.ts` para localizar todos los campos y acciones mediante `getByRole`/`getByLabel`, tanto en creación como en edición.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.accessibility.spec.ts --grep "semántica" && npm run build -w @resttek/web-admin`
 
-- [ ] **T03 — Mostrar errores asociados y enfocar el primer campo inválido** (5-10 min)
+- [x] **T03 — Mostrar errores asociados y enfocar el primer campo inválido** (5-10 min)
   - **Código:** En `DishFormComponent.onSubmit()` y la plantilla, integrar `NgForm`, validar nombre obligatorio y precio positivo, marcar controles como tocados y enfocar el primer inválido. Añadir mensajes en español con `aria-invalid`, `aria-describedby` y una alerta anunciable; impedir el envío HTTP inválido.
   - **Test:** Crear `e2e/dish-form.keyboard.spec.ts` para guardar vacío mediante Enter, verificar ambos errores, foco en nombre, ausencia de POST y corrección posterior. Cubrir también precio cero y negativo.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "validación" && npm run build -w @resttek/web-admin`
@@ -131,7 +131,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
 - [ ] Creación y edición pueden completarse solo con teclado, sin trampas y con Tab/Shift+Tab en orden lógico.
 - [ ] Todos los controles tienen nombre y función accesibles, foco visible, foco no oculto y objetivo mínimo de 24×24 píxeles o una separación equivalente.
 - [ ] Textos, placeholders, errores, bordes e iconos cumplen los contrastes WCAG AA aplicables: 4,5:1 para texto normal y 3:1 para componentes no textuales.
-- [ ] Guardar vacío muestra errores identificables y asociados a sus campos, anuncia el problema, enfoca el primer campo inválido y no realiza la petición.
+- [x] Guardar vacío muestra errores identificables y asociados a sus campos, anuncia el problema, enfoca el primer campo inválido y no realiza la petición.
 - [ ] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
 - [ ] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
 - [ ] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
