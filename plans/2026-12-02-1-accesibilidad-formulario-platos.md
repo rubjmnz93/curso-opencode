@@ -3,7 +3,7 @@ fecha: "2026-12-02"
 num_issue: "1"
 titulo: "Hacer accesible el formulario de creación/edición de platos"
 tipo: "feature"
-estado: "pendiente"
+estado: "completado"
 ---
 
 # Hacer accesible el formulario de creación/edición de platos
@@ -121,7 +121,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** En `dish-form.keyboard.spec.ts`, crear y actualizar mediante Enter, verificar método y cuerpo HTTP, navegación al listado y plato resultante. Simular un error 400 y comprobar su anuncio sin salir del formulario.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "crear|editar|servidor" && npm run build -w @resttek/web-admin`
 
-- [ ] **T07 — Generar y documentar el vídeo de demostración** (5-10 min)
+- [x] **T07 — Generar y documentar el vídeo de demostración** (5-10 min)
   - **Código:** Crear `e2e/dish-form.video.spec.ts` con vídeo activado, viewport 1280×720, `slowMo` y pausas visibles entre acciones. Añadir `test:e2e:video` en `package.json` y documentar ejecución y ubicación del `.webm` en `packages/web-admin/README.md`.
   - **Test:** La demostración usará exclusivamente teclas para interactuar: guardará vacío, mostrará errores, rellenará los campos, añadirá un ingrediente, lo eliminará y creará el plato, terminando con el plato visible en el listado. No utilizará `click()`, `fill()` ni `selectOption()`.
   - **Comprobación:** `npm run test:e2e:video -w @resttek/web-admin` y conservación del archivo `packages/web-admin/test-results/**/video.webm`.
@@ -135,8 +135,8 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
 - [x] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
 - [x] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
 - [x] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
-- [ ] Existe un vídeo `.webm` generado por Playwright, con pausas visibles, que muestra errores al guardar vacío, alta y eliminación de un ingrediente y creación final del plato.
-- [ ] Pasan `npm run test:e2e -w @resttek/web-admin`, `npm run build -w @resttek/web-admin` y `npm test`.
+- [x] Existe un vídeo `.webm` generado por Playwright, con pausas visibles, que muestra errores al guardar vacío, alta y eliminación de un ingrediente y creación final del plato.
+- [x] Pasan `npm run test:e2e -w @resttek/web-admin`, `npm run build -w @resttek/web-admin` y `npm test`.
 
 ## Dudas abiertas y decisiones
 

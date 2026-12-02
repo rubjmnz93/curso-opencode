@@ -9,7 +9,10 @@
 ## Verificación
 
 ```bash
-npm test                         # Solo tests de la API; no hay tests de frontends
+npm test                         # Tests de la API; web-admin usa Playwright para sus pruebas E2E
+npm run playwright:install -w @resttek/web-admin
+npm run test:e2e -w @resttek/web-admin
+npm run test:e2e:video -w @resttek/web-admin  # Genera test-results/**/video.webm
 npm run test -w @resttek/api -- src/services/order.service.test.ts
 npm run test -w @resttek/api -- src/services/order.service.test.ts -t "nombre del test"
 npm exec -w @resttek/api -- tsc --noEmit

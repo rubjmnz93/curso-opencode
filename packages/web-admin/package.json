@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "playwright:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
-    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test"
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "test:e2e:video": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test e2e/dish-form.video.spec.ts"
   },
   "private": true,
   "dependencies": {

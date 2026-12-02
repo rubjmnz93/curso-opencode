@@ -65,3 +65,22 @@ npm run build
 ```
 
 Los archivos generados estarán en `dist/web-admin/browser/`
+
+## Pruebas E2E
+
+Desde la raíz del monorepo, instala Chromium y ejecuta las pruebas:
+
+```bash
+npm run playwright:install -w @resttek/web-admin
+npm run test:e2e -w @resttek/web-admin
+```
+
+Las respuestas HTTP están simuladas: no se ejecuta el seed ni se modifica la base SQLite.
+
+### Vídeo de accesibilidad del formulario de platos
+
+```bash
+npm run test:e2e:video -w @resttek/web-admin
+```
+
+La demostración utiliza únicamente el teclado y genera el archivo `packages/web-admin/test-results/**/video.webm`. El directorio se regenera en cada ejecución de Playwright y está excluido de Git.
