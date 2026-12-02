@@ -77,6 +77,7 @@
 
     <fieldset class="ingredients-section">
       <legend>Ingredientes del plato</legend>
+      <p id="ingredient-help" class="sr-only">Selecciona un ingrediente, introduce una cantidad mayor que cero y activa Añadir ingrediente.</p>
 
       @if (form.ingredients.length > 0) {
         <ul class="ingredient-chips" aria-label="Ingredientes añadidos">
@@ -97,18 +98,22 @@
 
       <div class="add-ingredient-row">
         <label for="newIngredientId" class="sr-only">Ingrediente a añadir</label>
-        <select id="newIngredientId" class="form-control" [(ngModel)]="newIngredientId" name="newIngredientId">
+        <select id="newIngredientId" #ingredientSelector class="form-control" [(ngModel)]="newIngredientId" name="newIngredientId" aria-describedby="ingredient-help">
           <option value="">Seleccionar ingrediente</option>
           @for (i of ingredientStore.ingredients(); track i.id) {
             <option [value]="i.id">{{ i.name }} ({{ i.unit }})</option>
           }
         </select>
         <label for="newIngredientQty" class="sr-only">Cantidad del ingrediente</label>
-        <input id="newIngredientQty" type="number" class="form-control qty-input" [(ngModel)]="newIngredientQty" name="newIngredientQty" placeholder="Cant." />
-        <button type="button" class="btn btn-secondary btn-sm" (click)="addIngredient()" aria-label="Añadir ingrediente">
+        <input id="newIngredientQty" type="number" class="form-control qty-input" [(ngModel)]="newIngredientQty" name="newIngredientQty" aria-describedby="ingredient-help" placeholder="Cant." />
+        <button type="button" class="btn btn-secondary btn-sm" (click)="addIngredient()" aria-label="Añadir ingrediente" aria-describedby="ingredient-help">
           <lucide-icon name="plus" [size]="14" aria-hidden="true"></lucide-icon>
         </button>
       </div>
+
+      @if (ingredientMessage()) {
+        <p class="ingredient-feedback" role="status" aria-live="polite" aria-atomic="true">{{ ingredientMessage() }}</p>
+      }
     </fieldset>
 
     <div class="form-actions">

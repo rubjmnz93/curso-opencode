@@ -24,12 +24,15 @@ export class DishFormComponent implements OnInit {
 
   @ViewChild('dishForm', { read: ElementRef })
   private readonly formElement?: ElementRef<HTMLFormElement>
+  @ViewChild('ingredientSelector', { read: ElementRef })
+  private readonly ingredientSelector?: ElementRef<HTMLSelectElement>
 
   isEditing = false
   dishId: string | null = null
   restaurantId: string = ''
   loading = signal(false)
   error = signal<string | null>(null)
+  ingredientMessage = signal<string | null>(null)
 
   categories: DishCategory[] = ['entrante', 'principal', 'postre', 'bebida']
 
@@ -98,20 +101,45 @@ export class DishFormComponent implements OnInit {
   }
 
   addIngredient(): void {
-    if (!this.newIngredientId || this.newIngredientQty <= 0) return
-    const exists = this.form.ingredients.find(i => i.ingredientId === this.newIngredientId)
-    if (exists) return
+    if (!this.newIngredientId) {
+      this.ingredientMessage.set('Selecciona un ingrediente.')
+      this.focusIngredientSelector()
+      return
+    }
+
+    const ingredientName = this.getIngredientName(this.newIngredientId)
+    if (!Number.isFinite(this.newIngredientQty) || this.newIngredientQty <= 0) {
+      this.ingredientMessage.set('La cantidad del ingrediente debe ser mayor que cero.')
+      return
+    }
+
+    const exists = this.form.ingredients.some(i => i.ingredientId === this.newIngredientId)
+    if (exists) {
+      this.ingredientMessage.set(`${ingredientName} ya está añadido al plato.`)
+      return
+    }
 
     this.form.ingredients = [
       ...this.form.ingredients,
       { ingredientId: this.newIngredientId, quantity: this.newIngredientQty }
     ]
+    this.ingredientMessage.set(`${ingredientName} añadido al plato.`)
     this.newIngredientId = ''
     this.newIngredientQty = 1
   }
 
   removeIngredient(ingredientId: string): void {
+    const ingredient = this.form.ingredients.find(i => i.ingredientId === ingredientId)
+    if (!ingredient) return
+
+    const ingredientName = this.getIngredientName(ingredientId)
     this.form.ingredients = this.form.ingredients.filter(i => i.ingredientId !== ingredientId)
+    this.ingredientMessage.set(`${ingredientName} eliminado del plato.`)
+    this.focusIngredientSelector()
+  }
+
+  private focusIngredientSelector(): void {
+    setTimeout(() => this.ingredientSelector?.nativeElement.focus())
   }
 
   getIngredientName(ingredientId: string): string {

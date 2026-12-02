@@ -106,7 +106,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** Crear `e2e/dish-form.keyboard.spec.ts` para guardar vacío mediante Enter, verificar ambos errores, foco en nombre, ausencia de POST y corrección posterior. Cubrir también precio cero y negativo.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "validación" && npm run build -w @resttek/web-admin`
 
-- [ ] **T04 — Hacer accesible la gestión de ingredientes** (5-10 min)
+- [x] **T04 — Hacer accesible la gestión de ingredientes** (5-10 min)
   - **Código:** Actualizar `addIngredient()` y `removeIngredient()` para exponer mensajes de éxito/error, gestionar ingredientes ausentes, duplicados y cantidades inválidas, y devolver el foco al selector tras eliminar. Añadir una región `aria-live` y descripciones accesibles en la plantilla.
   - **Test:** En `dish-form.keyboard.spec.ts`, añadir y eliminar con Tab, Shift+Tab, flechas y Enter; comprobar mensajes, orden de foco, foco posterior al borrado y contenido de `form.ingredients` mediante las peticiones o el estado visible.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "ingredientes"`
@@ -132,7 +132,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
 - [ ] Todos los controles tienen nombre y función accesibles, foco visible, foco no oculto y objetivo mínimo de 24×24 píxeles o una separación equivalente.
 - [ ] Textos, placeholders, errores, bordes e iconos cumplen los contrastes WCAG AA aplicables: 4,5:1 para texto normal y 3:1 para componentes no textuales.
 - [x] Guardar vacío muestra errores identificables y asociados a sus campos, anuncia el problema, enfoca el primer campo inválido y no realiza la petición.
-- [ ] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
+- [x] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
 - [ ] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
 - [ ] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
 - [ ] Existe un vídeo `.webm` generado por Playwright, con pausas visibles, que muestra errores al guardar vacío, alta y eliminación de un ingrediente y creación final del plato.
