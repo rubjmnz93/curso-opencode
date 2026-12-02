@@ -5,8 +5,12 @@
 }
 
 .back-link {
-  color: var(--text-muted);
+  color: #8b92a8;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   padding: 4px;
   border-radius: var(--radius-sm);
   transition: all var(--transition);
@@ -34,6 +38,29 @@
 textarea.form-control {
   resize: vertical;
   min-height: 80px;
+}
+
+.form-card .form-control {
+  border-color: #8b92a8;
+}
+
+.form-card .form-control::placeholder {
+  color: #8b92a8;
+  opacity: 1;
+}
+
+.form-card .form-group label {
+  color: #8b92a8;
+}
+
+.field-error {
+  color: #f87171;
+  font-size: 13px;
+}
+
+.alert-error {
+  color: #f87171;
+  border-color: #f87171;
 }
 
 .ingredients-section {
@@ -73,15 +100,19 @@ textarea.form-control {
 
 .chip-remove {
   background: transparent;
-  color: var(--text-muted);
-  padding: 2px;
+  color: #8b92a8;
+  padding: 4px;
+  min-width: 24px;
+  min-height: 24px;
   border-radius: 50%;
   transition: all var(--transition);
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .chip-remove:hover {
-  color: var(--red);
+  color: #f87171;
   background: var(--red-glow);
 }
 
@@ -97,6 +128,15 @@ textarea.form-control {
 
 .qty-input {
   width: 90px;
+}
+
+.ingredient-feedback {
+  margin-top: 12px;
+  color: var(--text-primary);
+}
+
+.form-card .btn-secondary {
+  border-color: #8b92a8;
 }
 
 .form-actions {
@@ -130,4 +170,15 @@ select.form-control {
 
 .btn, .chip-remove {
   cursor: pointer;
+}
+
+.back-link:focus-visible,
+.form-card :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #4ade80;
+  outline-offset: 3px;
+  scroll-margin: 24px;
+}
+
+.form-card .form-control:focus-visible {
+  border-color: #4ade80;
 }

@@ -111,7 +111,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** En `dish-form.keyboard.spec.ts`, añadir y eliminar con Tab, Shift+Tab, flechas y Enter; comprobar mensajes, orden de foco, foco posterior al borrado y contenido de `form.ingredients` mediante las peticiones o el estado visible.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.keyboard.spec.ts --grep "ingredientes"`
 
-- [ ] **T05 — Corregir foco visible, contraste y tamaño de objetivos** (5-10 min)
+- [x] **T05 — Corregir foco visible, contraste y tamaño de objetivos** (5-10 min)
   - **Código:** En `dish-form.component.css`, definir `:focus-visible` para campos, enlaces y botones, mantener el foco dentro del área visible, elevar los objetivos de iconos a al menos 24×24 píxeles y corregir colores de bordes, placeholders, iconos y alertas sin cambiar estilos globales.
   - **Test:** Ampliar `dish-form.accessibility.spec.ts` con axe-core para estados nuevo, edición, errores e ingredientes; añadir comprobaciones de estilo de foco y dimensiones de todos los controles interactivos.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.accessibility.spec.ts --grep "WCAG|foco|objetivos"`
@@ -129,12 +129,12 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
 ## Criterios de aceptación
 
 - [ ] Creación y edición pueden completarse solo con teclado, sin trampas y con Tab/Shift+Tab en orden lógico.
-- [ ] Todos los controles tienen nombre y función accesibles, foco visible, foco no oculto y objetivo mínimo de 24×24 píxeles o una separación equivalente.
-- [ ] Textos, placeholders, errores, bordes e iconos cumplen los contrastes WCAG AA aplicables: 4,5:1 para texto normal y 3:1 para componentes no textuales.
+- [x] Todos los controles tienen nombre y función accesibles, foco visible, foco no oculto y objetivo mínimo de 24×24 píxeles o una separación equivalente.
+- [x] Textos, placeholders, errores, bordes e iconos cumplen los contrastes WCAG AA aplicables: 4,5:1 para texto normal y 3:1 para componentes no textuales.
 - [x] Guardar vacío muestra errores identificables y asociados a sus campos, anuncia el problema, enfoca el primer campo inválido y no realiza la petición.
 - [x] Los ingredientes pueden añadirse y eliminarse con teclado; las acciones se anuncian y el foco nunca se pierde al desaparecer un botón.
 - [ ] Las operaciones válidas mantienen los DTO y la navegación actuales; los errores del servidor se anuncian y no provocan pérdida de datos.
-- [ ] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
+- [x] axe-core no detecta infracciones A/AA en `app-dish-form` para creación, edición, errores de validación e ingredientes añadidos.
 - [ ] Existe un vídeo `.webm` generado por Playwright, con pausas visibles, que muestra errores al guardar vacío, alta y eliminación de un ingrediente y creación final del plato.
 - [ ] Pasan `npm run test:e2e -w @resttek/web-admin`, `npm run build -w @resttek/web-admin` y `npm test`.
 
