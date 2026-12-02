@@ -96,7 +96,7 @@ La API exige nombre no vacío, precio mayor que cero y cantidades de ingrediente
   - **Test:** Crear `e2e/dish-form.accessibility.spec.ts` con una prueba de carga de creación y edición que compruebe la URL y los ingredientes disponibles.
   - **Comprobación:** `npm run playwright:install -w @resttek/web-admin && npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.accessibility.spec.ts --grep "carga"`
 
-- [ ] **T02 — Sustituir controles simulados por HTML semántico** (5-10 min)
+- [x] **T02 — Sustituir controles simulados por HTML semántico** (5-10 min)
   - **Código:** En `dish-form.component.html`, incorporar `<h1>`, `<form novalidate (ngSubmit)>`, etiquetas `for/id`, `fieldset/legend`, lista de ingredientes y elementos `button`/`a` nativos. Añadir nombres accesibles a volver, añadir y eliminar, y conservar el orden visual actual.
   - **Test:** Ampliar `dish-form.accessibility.spec.ts` para localizar todos los campos y acciones mediante `getByRole`/`getByLabel`, tanto en creación como en edición.
   - **Comprobación:** `npm run test:e2e -w @resttek/web-admin -- e2e/dish-form.accessibility.spec.ts --grep "semántica" && npm run build -w @resttek/web-admin`
