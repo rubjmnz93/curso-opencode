@@ -1,48 +1,74 @@
 ---
 name: plan-feature
-description: . Crea únicamente un plan de implementación. Úsala cuando haya que planificar una tarea o la resolución de un bug.
+description: . Crea únicamente un plan de implementación y lo publica como comentario de la issue de GitHub correspondiente, buscada con GitHub CLI (gh). Úsala cuando haya que planificar una tarea o la resolución de un bug.
 ---
 
 # Planificar una funcionalidad o un bug
 
-Crea únicamente un plan de implementación. No modifiques código de producción ni tests durante esta skill.
+Crea únicamente un plan de implementación y lo publica como comentario en la issue de GitHub correspondiente. No modifiques código de producción ni tests durante esta skill.
 
 ## Entrada necesaria
 
-Obtén de la petición:
+Obtén de la petición el número de issue, su título o una descripción de la funcionalidad o del bug.
 
-- Número de issue.
-- Descripción de la funcionalidad o del bug.
-- Comportamiento esperado y, para un bug, pasos de reproducción si están disponibles.
+### Localizar la issue con GitHub CLI
 
-Si falta el número de issue, pregúntalo: forma parte obligatoria del nombre y no debes inventarlo. Si falta información que cambie materialmente el alcance o la solución, pregunta antes de cerrar el plan. Las dudas menores no bloqueantes se registran al final.
+1. Comprueba que `gh` está disponible y autenticado con `gh auth status`. Si falla, informa al usuario y detente: no continúes sin GitHub CLI.
+2. Si la petición indica un número de issue, verifícalo directamente:
+
+   ```bash
+   gh issue view <num> --json number,title,body,state,labels
+   ```
+
+3. Si no hay número pero sí una descripción, busca en el repositorio:
+
+   ```bash
+   gh issue list --state open --search "<términos relevantes>" --limit 10 --json number,title
+   ```
+
+4. Si hay una única coincidencia clara, úsala. Si hay varias plausibles, muestra las candidatas y pide al usuario que confirme cuál es. Si no hay ninguna, pregunta al usuario: no inventes ni selecciones una issue a ciegas.
+5. Si falta información que cambie materialmente el alcance o la solución, pregunta antes de cerrar el plan. Las dudas menores no bloqueantes se registran al final del plan.
 
 ## Investigación
 
-1. Lee los `AGENTS.md` aplicables, la documentación relevante y la plantilla `assets/template.md` situada junto a este `SKILL.md`.
+1. Lee el cuerpo y los comentarios de la issue (`gh issue view <num> --comments`), los `AGENTS.md` aplicables, la documentación relevante y la plantilla `assets/template.md` situada junto a este `SKILL.md`.
 2. Inspecciona el código y los tests necesarios para comprender el estado actual, el flujo afectado, las convenciones y los puntos de integración.
 3. Para un bug, distingue hechos comprobados de hipótesis e identifica la causa raíz cuando el código lo permita. Incluye una prueba de regresión en las tareas.
 4. Para una funcionalidad, localiza implementaciones y pruebas análogas que deban seguirse como patrón.
 5. Delimita expresamente lo que queda fuera. No amplíes el trabajo con refactors o mejoras no solicitadas.
 6. Registra cualquier decisión que tomes sin indicación expresa del usuario, con su motivo e impacto.
 
-## Creación del archivo
+## Redacción del plan
 
 1. Obtén la fecha actual en formato ISO `YYYY-MM-DD` con `date +%F`.
-2. Genera `<breve_descripcion>` como slug ASCII en minúsculas, separado por guiones y sin artículos innecesarios.
-3. Crea el directorio `plans/` si no existe y guarda el plan como:
+2. Toma `num_issue` y `titulo` de la issue localizada con `gh`; nunca los inventes ni los alteres.
+3. Completa la plantilla `assets/template.md` sin cambiar sus secciones ni dejar marcadores sin sustituir.
+4. Escribe el plan en español, salvo identificadores, rutas, comandos y fragmentos de código.
+5. Guarda el cuerpo del plan en un archivo temporal, por ejemplo `/tmp/opencode/plan-<num_issue>.md`, para publicarlo con `--body-file` y evitar problemas de escapado.
 
-   ```text
-   plans/<fecha>-<num_issue>-<breve_descripcion>.md
+## Publicación del plan en la issue
+
+1. Comprueba si la issue ya tiene un comentario con un plan anterior (`gh issue view <num> --comments`). Si existe:
+   - Pregunta al usuario si debe actualizarse ese plan o publicarse uno nuevo.
+   - Para actualizarlo, edita el último comentario del plan:
+
+     ```bash
+     gh issue comment <num> --edit-last --body-file /tmp/opencode/plan-<num_issue>.md
+     ```
+
+     Antes, verifica que el comentario a editar (`--edit-last` edita el último) es realmente el plan y no otro comentario; si no lo es, publícalo como comentario nuevo.
+   - No elimines ni sobrescribas un plan existente sin confirmación expresa.
+2. Si no hay plan previo, publícalo como comentario nuevo:
+
+   ```bash
+   gh issue comment <num> --body-file /tmp/opencode/plan-<num_issue>.md
    ```
 
-   Usa el número de issue sin `#` ni otros prefijos. No sobrescribas un plan existente sin confirmación.
-4. Completa la plantilla `assets/template.md` sin cambiar sus secciones ni dejar marcadores sin sustituir.
-5. Escribe el plan en español, salvo identificadores, rutas, comandos y fragmentos de código.
+3. No modifiques el título, el cuerpo ni el estado de la issue; solo añade o edita el comentario del plan.
 
 ## Contenido obligatorio
 
-- **Metadatos:** fecha, número de issue, título, tipo (`feature` o `bug`) y estado inicial `pendiente`.
+- **Metadatos:** fecha, número de issue real, título, tipo (`feature` o `bug`) y estado inicial `pendiente`.
 - **Objetivo:** resultado observable, no una lista de cambios técnicos.
 - **Alcance:** incluye exclusiones explícitas.
 - **Contexto inicial:** comportamiento actual, causa raíz o hipótesis si es un bug, arquitectura y flujo relevantes, rutas y símbolos concretos, tests existentes, comandos, restricciones y riesgos. Debe permitir empezar sin repetir la investigación.
@@ -57,13 +83,13 @@ Si falta el número de issue, pregúntalo: forma parte obligatoria del nombre y 
 
 ## Revisión final
 
-Antes de responder, relee el archivo y comprueba que:
+Antes de publicar, relee el cuerpo del plan y comprueba que:
 
-- El nombre y la ubicación cumplen el formato indicado.
+- Los metadatos reflejan la issue real localizada con `gh`.
 - No hay placeholders, afirmaciones sin investigar ni cambios de código fuera del plan.
 - Todas las tareas duran 5-10 minutos, contienen código y test, y tienen checkbox.
 - Todos los criterios de aceptación tienen checkbox y son comprobables.
 - Las tareas cubren el objetivo sin exceder el alcance.
 - El contexto menciona archivos y pruebas reales del repositorio.
 
-Devuelve la ruta del plan y un resumen breve de su enfoque y de las dudas bloqueantes, si las hay.
+Publica el plan según la sección anterior y devuelve al usuario la URL de la issue junto con un resumen breve del enfoque y de las dudas bloqueantes, si las hay.
